@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marko Petrović | Online mentorstvo, plan treninga i ishrane</title>
+<meta name="description" content="Licencirani IFBB trener Marko Petrović. Online mentorstvo sa planom treninga i ishrane. Prijava traje manje od minut.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Marko Petrović | Online mentorstvo">
+<meta property="og:description" content="Plan treninga i ishrane i vođenje korak po korak. Prijava traje manje od minut.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0b; --card:#151515; --line:#2a2a2a; --txt:#f4f4f2; --mut:#a3a39d;
+    --acc:#ffd21f; --acc-d:#e6bb00; --err:#ff6b5e;
+    --space-section:96px; --max:1100px;
+    --h1:clamp(44px,9.5vw,84px); --h2:clamp(32px,5.5vw,52px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,sans-serif}
+  body.lock{overflow:hidden}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;letter-spacing:.01em}
+  em{color:var(--acc);font-style:normal}
+  p{max-width:65ch}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--acc);color:#111;padding:10px 14px;border-radius:8px;z-index:100;font-weight:600}
+  .skip:focus{left:8px}
+
+  .btn{display:inline-block;min-height:48px;background:var(--acc);color:#111;border:0;border-radius:8px;padding:14px 26px;
+    font:700 16px/1.2 Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--acc-d)}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--acc);background:transparent}
+  .btn.block{display:block;width:100%}
+
+  .top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.02em;text-decoration:none}
+  .top .btn{min-height:44px;padding:10px 20px}
+
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:var(--space-section)}
+  .tag{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:18px}
+  .hero h1{font-size:var(--h1);margin-bottom:24px}
+  .lead{color:#d6d6d0;font-size:19px;margin-bottom:34px}
+  .note{color:var(--mut);font-size:14px;margin-top:14px}
+  .hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+
+  section{border-top:1px solid var(--line);padding:var(--space-section) 0}
+  section h2{font-size:var(--h2);margin-bottom:40px;max-width:16em}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .fact{display:flex;gap:16px;align-items:flex-start;padding:0 28px}
+  .fact:first-child{padding-left:0}
+  .fact+.fact{border-left:1px solid var(--line)}
+  .fact svg{flex:none;width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+  .fact b{display:block;font-size:18px;margin-bottom:2px}
+  .fact span{color:var(--mut);font-size:15px}
+  .facts-sec{padding:48px 0}
+
+  .rows{border-top:1px solid var(--line)}
+  .rowi{display:grid;grid-template-columns:90px 260px 1fr;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+  .rowi .n{font-family:Anton,sans-serif;font-size:34px;color:var(--acc)}
+  .rowi h3{font-size:28px}
+  .rowi p{color:#d6d6d0}
+
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .shots figure{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#111}
+  .shots img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .shots figcaption{padding:12px 14px;font-size:14px;font-weight:600;border-top:1px solid var(--line)}
+  .more{margin-top:36px}
+
+  .steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:90px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);font-size:19px}
+  .steps li::before{content:counter(s);font-family:Anton,sans-serif;font-size:34px;line-height:1.1;color:var(--acc)}
+
+  .say .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .say img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+  .say .tag{margin-bottom:14px}
+  .say h2{margin-bottom:24px;max-width:14em}
+  .say p{margin-bottom:14px;color:#d6d6d0}
+  .sig{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;margin:20px 0 30px}
+  .sig svg{width:20px;height:20px;flex:none}
+
+  .final{text-align:center}
+  .final h2{margin:0 auto 20px;max-width:12em}
+  .final p{margin:0 auto 32px;color:#d6d6d0}
+
+  footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;color:var(--mut);font-size:14px}
+  footer a{color:var(--txt)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:var(--bg);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .3s;display:none}
+  .sticky.on{transform:none}
+
+  /* kviz */
+  .quiz{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;overflow-y:auto}
+  .quiz.open{display:block}
+  .qhead{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;padding:16px 20px}
+  .x{background:none;border:0;color:var(--mut);font:500 28px/1 Inter,sans-serif;cursor:pointer;padding:4px 8px}
+  .x:hover{color:var(--txt)}
+  .qmain{max-width:560px;margin:0 auto;padding:8px 20px 40px;min-height:calc(100dvh - 70px);display:flex;flex-direction:column;justify-content:center}
+  .progress{width:100%;height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:28px}
+  .progress i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+  .step{display:none;width:100%;animation:in .35s ease}
+  .step.active{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .step h2{font-size:clamp(28px,7.5vw,38px);margin-bottom:22px}
+  .opts{display:grid;gap:12px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--txt);
+    border:1.5px solid var(--line);border-radius:8px;padding:17px 18px;font:600 16px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #4a4a4a;transition:.15s}
+  .opt:hover{border-color:var(--acc)} .opt:active{transform:scale(.985)}
+  .opt.sel{border-color:var(--acc);background:#1d1b10}
+  .opt.sel::before{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 4px #1d1b10}
+  .field{margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:7px}
+  input[type=text],input[type=tel]{width:100%;background:var(--card);color:var(--txt);border:1.5px solid var(--line);
+    border-radius:8px;padding:17px 18px;font:500 17px Inter,sans-serif;outline:0;transition:border-color .15s}
+  input:focus{border-color:var(--acc)} input.bad{border-color:var(--err)}
+  .err{color:var(--err);font-size:14px;min-height:20px;margin:4px 0 10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .back{background:none;border:0;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer;margin-top:18px;padding:6px 0;display:block}
+  .back:hover{color:var(--txt)}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .check{width:84px;height:84px;border-radius:50%;background:var(--acc);color:#111;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+  .check svg{width:44px;height:44px}
+  .step[data-step=done]{text-align:center}
+  .step[data-step=done] .check{margin:0 auto 24px}
+  .step[data-step=done] .lead2{max-width:24em;margin-left:auto;margin-right:auto}
+  .lead2{color:var(--mut);font-size:17px;margin:0 0 26px}
+  .qnote{color:var(--mut);font-size:13px;text-align:center;margin-top:14px}
+
+
+  @media (max-width:768px){
+    :root{--space-section:56px}
+    .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:36px}
+    .hero-photo{order:2}
+    .hero .btn{display:block;width:100%}
+    .facts{grid-template-columns:1fr;gap:22px}
+    .fact,.fact:first-child{padding:0}
+    .fact+.fact{border-left:0;border-top:1px solid var(--line);padding-top:22px}
+    .rowi{grid-template-columns:1fr;gap:6px;padding:24px 0}
+    .rowi .n{font-size:28px}
+    .shots{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px 8px}
+    .shots figure{flex:0 0 78%;scroll-snap-align:center}
+    .steps li{grid-template-columns:48px 1fr;gap:14px;font-size:17px}
+    .say .wrap{grid-template-columns:1fr;gap:28px}
+    .sticky{display:block}
+    footer{padding-bottom:96px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Marko <em>Petrović</em></a>
+  <button class="btn" data-open>Prijavi se</button>
+</div></header>
+
+<main id="sadrzaj">
+<section class="hero" style="border-top:0;padding:0"><div class="wrap">
+  <div class="hero-copy">
+    <p class="tag">Online mentorstvo</p>
+    <h1>Prijavi se i upoznaj <em>sebe kakvog još ne poznaješ</em></h1>
+    <p class="lead">Marko Petrović je licencirani IFBB trener. Piše ti plan treninga i ishrane i vodi te online, korak po korak.</p>
+    <button class="btn" id="heroCta" data-open>Prijavi se za mentorstvo</button>
+    <p class="note">Prijava traje manje od minut.</p>
+  </div>
+  <div class="hero-photo"><img src="img/hero.jpg" alt="Marko Petrović na bodybuilding pozornici sa medaljom" width="900" height="1117" fetchpriority="high"></div>
+</div></section>
+
+<section class="facts-sec"><div class="wrap"><div class="facts">
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>
+    <div><b>Dve bronze</b><span>u juniorskom bodybuildingu, kategorija +75&nbsp;kg</span></div>
+  </div>
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><b>IFBB licenca</b><span>Marko je licencirani fitness trener</span></div>
+  </div>
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    <div><b>Online</b><span>mentorstvo, gde god da si</span></div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
+  <h2>Šta dobijaš od Marka</h2>
+  <div class="rows">
+    <div class="rowi"><span class="n">01</span><h3>Plan treninga</h3><p>Marko ga piše prema tvom cilju i iskustvu, pa u teretani tačno znaš šta radiš.</p></div>
+    <div class="rowi"><span class="n">02</span><h3>Plan ishrane</h3><p>Jasan i izvodljiv, bez komplikacija i bez gladovanja.</p></div>
+    <div class="rowi"><span class="n">03</span><h3>Vođenje</h3><p>Marko te vodi korak po korak do cilja.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Rezultati Markovih klijenata</h2>
+  <div class="shots">
+    <figure><img src="img/client1.jpg" alt="Rezultat klijenta: struk -15 cm, -7 kg, biceps +2 cm" loading="lazy" width="800" height="1000"></figure>
+    <figure><img src="img/client2.jpg" alt="Rezultat klijenta: promena za devet meseci" loading="lazy" width="800" height="1000"><figcaption>Od avgusta do maja: +15&nbsp;kg</figcaption></figure>
+    <figure><img src="img/client3.jpg" alt="Rezultat klijenta: ista osoba pre i posle" loading="lazy" width="800" height="1000"></figure>
+  </div>
+  <div class="more"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još rezultata na Instagramu</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Prijava u tri koraka</h2>
+  <ol class="steps">
+    <li>Odgovoriš na četiri pitanja o cilju, iskustvu i onome što te koči.</li>
+    <li>Upišeš ime, broj telefona i Instagram.</li>
+    <li>Stiže ti SMS potvrda, a Marko ti se javlja čim pregleda prijavu.</li>
+  </ol>
+</div></section>
+
+<section class="say"><div class="wrap">
+  <img src="img/sunset.jpg" alt="Marko Petrović u pozi na zalasku sunca" loading="lazy" width="837" height="836">
+  <div>
+    <p class="tag">Marko na delu</p>
+    <h2>Forma o kojoj sanjaš počinje planom i radom.</h2>
+    <p>Ja ti dajem plan treninga i ishrane i vodim te korak po korak. Ti donosi samo odluku da počneš.</p>
+    <p>Prijavi se i zajedno ćemo te dovesti do forme o kojoj sanjaš.</p>
+    <div class="sig"><span>Marko Petrović, IFBB trener</span><svg  viewBox="0 0 24 24" role="img" aria-label="Verifikovan"><path fill="#ffd21f" d="M12.00 0.70 L13.14 1.12 L14.10 2.14 L14.88 3.15 L15.71 3.66 L16.82 3.64 L18.20 3.47 L19.50 3.67 L20.33 4.50 L20.53 5.80 L20.36 7.17 L20.34 8.29 L20.85 9.12 L21.86 9.90 L22.88 10.86 L23.30 12.00 L22.88 13.14 L21.86 14.10 L20.85 14.88 L20.34 15.71 L20.36 16.82 L20.53 18.20 L20.33 19.50 L19.50 20.33 L18.20 20.53 L16.82 20.36 L15.71 20.34 L14.88 20.85 L14.10 21.86 L13.14 22.88 L12.00 23.30 L10.86 22.88 L9.90 21.86 L9.12 20.85 L8.29 20.34 L7.17 20.36 L5.80 20.53 L4.50 20.33 L3.67 19.50 L3.47 18.20 L3.64 16.83 L3.66 15.71 L3.15 14.88 L2.14 14.10 L1.12 13.14 L0.70 12.00 L1.12 10.86 L2.14 9.90 L3.15 9.12 L3.66 8.29 L3.64 7.17 L3.47 5.80 L3.67 4.50 L4.50 3.67 L5.80 3.47 L7.17 3.64 L8.29 3.66 L9.12 3.15 L9.90 2.14 L10.86 1.12 L12.00 0.70Z"/><path fill="none" stroke="#0b0b0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 12.4l3.2 3.2 6-6.4"/></svg></div>
+    <button class="btn" data-open>Hoću do svoje forme</button>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Počni <em>prijavom</em></h2>
+  <p>Prijava traje manje od minut. Potvrdu dobijaš SMS porukom, a Marko ti se javlja čim pregleda prijavu.</p>
+  <button class="btn" data-open>Prijavi se za mentorstvo</button>
+</div></section>
+</main>
+
+<footer>© Marko Petrović · <a href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Prati Marka na Instagramu</a></footer>
+
+<div class="sticky" id="sticky"><button class="btn block" data-open>Prijavi se za mentorstvo</button></div>
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Prijava">
+  <div class="qhead"><div class="brand">Marko <span>Petrović</span></div><button class="x" id="qclose" aria-label="Zatvori">×</button></div>
+  <div class="qmain">
+    <div class="progress" id="progress"><i id="bar"></i></div>
+
+    <section class="step active" data-step="goal">
+      <h2>Šta je tvoj <em>glavni cilj?</em></h2>
+      <div class="opts" data-key="goal">
+        <button class="opt" data-v="Da smršam">Da smršam</button>
+        <button class="opt" data-v="Da izgradim mišiće">Da izgradim mišiće</button>
+        <button class="opt" data-v="Da oblikujem telo">Da oblikujem telo</button>
+        <button class="opt" data-v="Da budem zdraviji i u boljoj formi">Da budem zdraviji i u boljoj formi</button>
+      </div>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="experience">
+      <h2>Koliko dugo <em>već treniraš?</em></h2>
+      <div class="opts" data-key="experience">
+        <button class="opt" data-v="Tek počinjem">Tek počinjem</button>
+        <button class="opt" data-v="Manje od godinu dana">Manje od godinu dana</button>
+        <button class="opt" data-v="Duže od godinu dana">Duže od godinu dana</button>
+      </div>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="obstacle">
+      <h2>Šta te <em>najviše koči?</em></h2>
+      <div class="opts" data-key="obstacle">
+        <button class="opt" data-v="Ne znam kako da treniram">Ne znam kako da treniram</button>
+        <button class="opt" data-v="Ne znam kako da se hranim">Ne znam kako da se hranim</button>
+        <button class="opt" data-v="Nedostaje mi disciplina">Nedostaje mi disciplina</button>
+        <button class="opt" data-v="Nemam dovoljno vremena">Nemam dovoljno vremena</button>
+      </div>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="ready">
+      <h2>Da li si spreman da <em>uložiš u sebe</em> i svoje zdravlje?</h2>
+      <div class="opts" data-key="ready">
+        <button class="opt" data-v="Da, spreman sam">Da, spreman sam</button>
+        <button class="opt" data-v="Spreman sam, ali prvo želim više informacija">Spreman sam, ali prvo želim više informacija</button>
+      </div>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="name">
+      <h2>Upiši svoje <em>ime i prezime</em></h2>
+      <div class="row">
+        <div class="field"><label for="firstName">Ime</label><input id="firstName" type="text" autocomplete="given-name" maxlength="40" placeholder="Ime"></div>
+        <div class="field"><label for="lastName">Prezime</label><input id="lastName" type="text" autocomplete="family-name" maxlength="60" placeholder="Prezime"></div>
+      </div>
+      <p class="err" id="err-name"></p>
+      <button class="btn block" data-validate="name">Dalje</button>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="phone">
+      <h2>Na koji broj da ti stigne <em>potvrda prijave?</em></h2>
+      <div class="field"><label for="phone">Broj telefona</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06x xxx xxxx"></div>
+      <p class="err" id="err-phone"></p>
+      <button class="btn block" data-validate="phone">Dalje</button>
+      <p class="qnote">Potvrdu prijave šaljemo SMS porukom.</p>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="ig">
+      <h2>Tvoj <em>Instagram profil</em></h2>
+      <div class="field"><label for="ig">Instagram korisničko ime</label><input id="ig" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="@korisnicko_ime"></div>
+      <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err-ig"></p>
+      <button class="btn block" id="submit">Pošalji prijavu</button>
+      <p class="qnote">Marko će ti se javiti čim pregleda prijavu.</p>
+      <button class="back" data-back>← Nazad</button>
+    </section>
+
+    <section class="step" data-step="done">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Prijava je <em>primljena</em></h2>
+      <p class="lead2">Potvrda stiže na tvoj telefon, a Marko će ti se javiti čim pregleda prijavu.</p>
+      <a class="btn block" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj Markov Instagram</a>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ===== KVIZ ===== */
+(function () {
+  var order = ['goal','experience','obstacle','ready','name','phone','ig','done'];
+  var data = {}, cur = 0, steps = {};
+  document.querySelectorAll('.step').forEach(function (s) { steps[s.dataset.step] = s; });
+  var quiz = document.getElementById('quiz'), bar = document.getElementById('bar'), progress = document.getElementById('progress');
+
+  function show(i) {
+    cur = i;
+    Object.keys(steps).forEach(function (k) { steps[k].classList.remove('active'); });
+    steps[order[i]].classList.add('active');
+    progress.style.visibility = i === order.length - 1 ? 'hidden' : 'visible';
+    bar.style.width = ((i + 1) / (order.length - 1) * 100) + '%';
+    quiz.scrollTo({ top: 0 });
+    var inp = steps[order[i]].querySelector('input[type=text]:not(.hp), input[type=tel]');
+    if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 380);
+  }
+  function open() { quiz.classList.add('open'); document.body.classList.add('lock'); show(cur === order.length - 1 ? 0 : cur); }
+  function close() { quiz.classList.remove('open'); document.body.classList.remove('lock'); }
+
+  document.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', open); });
+  document.getElementById('qclose').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && quiz.classList.contains('open')) close(); });
+  document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { if (cur === 0) close(); else show(cur - 1); }); });
+
+  document.querySelectorAll('.opts').forEach(function (box) {
+    box.querySelectorAll('.opt').forEach(function (o) {
+      o.addEventListener('click', function () {
+        box.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); });
+        o.classList.add('sel');
+        data[box.dataset.key] = o.dataset.v;
+        setTimeout(function () { show(cur + 1); }, 260);
+      });
+    });
+  });
+
+  function normPhone(raw) {
+    var s = String(raw || '').trim().replace(/[\s().\-\/]/g, '');
+    if (!s) return null;
+    if (s.indexOf('00') === 0) s = '+' + s.slice(2);
+    if (s[0] === '+') s = '+' + s.slice(1).replace(/\D/g, '');
+    else { s = s.replace(/\D/g, ''); if (s[0] === '0') s = '+381' + s.slice(1); else if (s.indexOf('381') === 0) s = '+' + s; else return null; }
+    var n = s.slice(1).length;
+    return n >= 9 && n <= 15 ? s : null;
+  }
+  function normIg(raw) {
+    var s = String(raw || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[\/?#]/)[0].trim();
+    return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : null;
+  }
+  function fail(id, inputs, msg) { document.getElementById(id).textContent = msg; inputs.forEach(function (i) { i.classList.add('bad'); }); }
+  function clear() {
+    document.querySelectorAll('.err').forEach(function (e) { e.textContent = ''; });
+    document.querySelectorAll('input.bad').forEach(function (i) { i.classList.remove('bad'); });
+  }
+  function validate(kind) {
+    clear();
+    if (kind === 'name') {
+      var f = document.getElementById('firstName'), l = document.getElementById('lastName');
+      if (f.value.trim().length < 2 || l.value.trim().length < 2) { fail('err-name', [f, l], 'Upiši ime i prezime.'); return false; }
+      data.firstName = f.value.trim(); data.lastName = l.value.trim(); return true;
+    }
+    if (kind === 'phone') {
+      var p = document.getElementById('phone'), n = normPhone(p.value);
+      if (!n) { fail('err-phone', [p], 'Proveri broj telefona.'); return false; }
+      data.phone = n; return true;
+    }
+    if (kind === 'ig') {
+      var g = document.getElementById('ig'), v = normIg(g.value);
+      if (!v) { fail('err-ig', [g], 'Proveri Instagram korisničko ime.'); return false; }
+      data.ig = v; return true;
+    }
+  }
+  document.querySelectorAll('[data-validate]').forEach(function (b) {
+    b.addEventListener('click', function () { if (validate(b.dataset.validate)) show(cur + 1); });
+  });
+  document.querySelectorAll('.quiz input').forEach(function (i) {
+    i.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var step = order[cur];
+      if (step === 'ig') document.getElementById('submit').click();
+      else { var b = steps[step].querySelector('[data-validate]'); if (b) b.click(); }
+    });
+    i.addEventListener('input', function () { i.classList.remove('bad'); });
+  });
+
+  var submit = document.getElementById('submit');
+  submit.addEventListener('click', function () {
+    if (!validate('ig')) return;
+    submit.disabled = true; submit.textContent = 'Šaljem…';
+    data.website = document.getElementById('website').value;
+    fetch((/github\.io$/.test(location.hostname) ? 'https://marko-petrovic.vercel.app' : '') + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j.ok) { show(order.length - 1); return; }
+        throw new Error(j.error || 'Došlo je do greške. Pokušaj ponovo.');
+      })
+      .catch(function (e) {
+        document.getElementById('err-ig').textContent = e.message || 'Došlo je do greške. Pokušaj ponovo.';
+        submit.disabled = false; submit.textContent = 'Pošalji prijavu';
+      });
+  });
+
+  /* mobilna traka sa dugmetom: pojavljuje se kad hero dugme izađe iz vidokruga */
+  var st = document.getElementById('sticky'), hc = document.getElementById('heroCta');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { st.classList.toggle('on', !en[0].isIntersecting); }, { threshold: 0 }).observe(hc);
+  }
+})();
+</script>
+</body>
+</html>
