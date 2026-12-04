@@ -13,7 +13,18 @@ const OBSTACLES = ['Ne znam kako da treniram', 'Ne znam kako da se hranim', 'Ned
 const READY = ['Da, spreman sam', 'Spreman sam, ali prvo želim više informacija'];
 const pick = (v, list) => (list.includes(v) ? v : '');
 
+const ALLOWED_ORIGINS = ['https://kobbbbbb.github.io'];
+
 module.exports = async (req, res) => {
+  // GitHub Pages kopija funnela salje prijave ovde (druga domena)
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Metoda nije dozvoljena' });
   const b = req.body || {};
 

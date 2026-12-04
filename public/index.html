@@ -448,7 +448,7 @@ var TESTIMONIALS = {
     if (!validate('ig')) return;
     submit.disabled = true; submit.textContent = 'Šaljem…';
     data.website = document.getElementById('website').value;
-    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch((/github\.io$/.test(location.hostname) ? 'https://marko-petrovic.vercel.app' : '') + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (j.ok) { show(order.length - 1); return; }
