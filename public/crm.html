@@ -153,7 +153,6 @@
 
   function login() {
     pass = $('pass').value;
-    if (!pass) return;
     api('GET').then(function (j) {
       if (j._status === 401) { $('lerr').textContent = 'Pogrešna lozinka.'; return; }
       try { sessionStorage.setItem('crm', pass); } catch (e) {}
@@ -207,7 +206,10 @@
   // otvaranje preko tajnog linka: /crm#k=TAJNI_DEO (bez kucanja lozinke)
   var fromLink = /[#&]k=([^&]+)/.exec(location.hash);
   if (fromLink) { $('pass').value = decodeURIComponent(fromLink[1]); login(); }
-  else try { var saved = sessionStorage.getItem('crm'); if (saved) { $('pass').value = saved; login(); } } catch (e) {}
+  else {
+    var saved = ''; try { saved = sessionStorage.getItem('crm') || ''; } catch (e) {}
+    $('pass').value = saved; login();   // bez lozinke: ulazi odmah
+  }
 })();
 </script>
 </body>

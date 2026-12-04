@@ -8,7 +8,11 @@ const { cleanText } = require('../lib/util');
 
 const STATUSES = ['nova', 'kontaktirana', 'poziv', 'klijent', 'odustala'];
 
+// Vlasnik je trazio CRM bez lozinke (pristup samo ko zna link). Za povratak lozinke: OPEN_ACCESS = false
+const OPEN_ACCESS = true;
+
 function authorized(req) {
+  if (OPEN_ACCESS) return true;
   const pass = process.env.CRM_PASSWORD;
   const given = String(req.headers['x-crm-password'] || '');
   if (!pass || !given) return false;
