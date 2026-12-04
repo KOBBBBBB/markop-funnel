@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CRM | Marko Petrović</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0b;--card:#151515;--line:#2a2a2a;--txt:#f4f4f2;--mut:#9a9a94;--acc:#ffd21f;--err:#ff6b5e;--ok:#4cd98a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  h1{font:400 28px Anton,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  h1 span{color:var(--acc)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .btn{background:var(--acc);color:#111;border:0;border-radius:10px;padding:10px 16px;font:700 14px Inter,sans-serif;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font:400 30px Anton,sans-serif;color:var(--acc)}
+  .stat span{color:var(--mut);font-size:13px}
+  .tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  input,select,textarea{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 14px Inter,sans-serif;outline:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+  #q{flex:1;min-width:200px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#111}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .lead.new{border-color:rgba(255,210,31,.55)}
+  .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .name{font-weight:700;font-size:17px}
+  .when{color:var(--mut);font-size:12px}
+  .links{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px}
+  .ans div{background:#101010;border-radius:10px;padding:8px 10px;font-size:13px}
+  .ans small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ctl textarea{flex:1;min-width:200px;height:40px;resize:vertical}
+  .sms{font-size:12px;color:var(--mut)}
+  .sms i{font-style:normal}
+  .sms .good{color:var(--ok)} .sms .bad{color:var(--err)}
+  .empty{text-align:center;color:var(--mut);padding:60px 0}
+  .warn{background:#2a1a12;border:1px solid #6b3b1f;color:#ffb98a;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px}
+  #login{max-width:340px;margin:18vh auto;text-align:center}
+  #login input{width:100%;margin:18px 0 10px;padding:14px}
+  .st-nova{color:var(--acc)} .st-klijent{color:var(--ok)} .st-odustala{color:var(--err)}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="login">
+  <h1>Marko <span>CRM</span></h1>
+  <input id="pass" type="password" placeholder="Lozinka" autocomplete="current-password">
+  <button class="btn" id="enter" style="width:100%">Uđi</button>
+  <p id="lerr" style="color:var(--err);margin-top:12px;min-height:20px"></p>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <h1>Prijave <span>· Marko Petrović</span></h1>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="refresh">Osveži</button><button class="btn ghost" id="logout">Izloguj se</button></div>
+  </div>
+  <div id="warn"></div>
+  <div class="stats">
+    <div class="stat"><b id="s-all">0</b><span>Ukupno prijava</span></div>
+    <div class="stat"><b id="s-new">0</b><span>Novih</span></div>
+    <div class="stat"><b id="s-today">0</b><span>Danas</span></div>
+    <div class="stat"><b id="s-client">0</b><span>Postali klijenti</span></div>
+  </div>
+  <div class="tools"><input id="q" type="search" placeholder="Pretraga: ime, telefon, Instagram"></div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+</div>
+
+<script>
+(function () {
+  var STATUS = { nova: 'Nova', kontaktirana: 'Kontaktirana', poziv: 'Poziv dogovoren', klijent: 'Klijent', odustala: 'Odustala' };
+  var pass = '', leads = [], filter = 'sve', timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function api(method, path, body) {
+    return fetch('/api/leads' + (path || ''), {
+      method: method,
+      headers: { 'Content-Type': 'application/json', 'x-crm-password': pass },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+  }
+
+  function fmt(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric' }) + ' u ' +
+      d.toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' });
+  }
+  function smsLabel(v) {
+    if (v === 'poslato') return '<i class="good">poslato</i>';
+    if (!v) return '<i>–</i>';
+    return '<i class="bad">nije poslato (' + esc(v) + ')</i>';
+  }
+
+  function render() {
+    var today = new Date().toDateString();
+    $('s-all').textContent = leads.length;
+    $('s-new').textContent = leads.filter(function (l) { return l.status === 'nova'; }).length;
+    $('s-today').textContent = leads.filter(function (l) { return new Date(l.createdAt).toDateString() === today; }).length;
+    $('s-client').textContent = leads.filter(function (l) { return l.status === 'klijent'; }).length;
+
+    var chips = ['sve'].concat(Object.keys(STATUS));
+    $('chips').innerHTML = chips.map(function (k) {
+      var n = k === 'sve' ? leads.length : leads.filter(function (l) { return l.status === k; }).length;
+      return '<button class="chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '">' + (k === 'sve' ? 'Sve' : STATUS[k]) + ' (' + n + ')</button>';
+    }).join('');
+
+    var q = $('q').value.trim().toLowerCase();
+    var rows = leads.filter(function (l) {
+      if (filter !== 'sve' && l.status !== filter) return false;
+      return !q || (l.name + ' ' + l.phone + ' ' + l.ig).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!rows.length) { $('list').innerHTML = '<div class="empty">Nema prijava.</div>'; return; }
+
+    $('list').innerHTML = rows.map(function (l) {
+      var a = l.answers || {};
+      var wa = l.phone.replace('+', '');
+      return '<div class="lead' + (l.status === 'nova' ? ' new' : '') + '" data-id="' + esc(l.id) + '">' +
+        '<div class="head"><div><div class="name">' + esc(l.name) + '</div>' +
+        '<div class="links"><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a>' +
+        '<a href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<a href="https://www.instagram.com/' + esc(l.ig) + '/" target="_blank" rel="noopener">@' + esc(l.ig) + '</a></div></div>' +
+        '<div class="when">' + fmt(l.createdAt) + '</div></div>' +
+        '<div class="ans"><div><small>Cilj</small>' + esc(a.goal || '–') + '</div><div><small>Iskustvo</small>' + esc(a.experience || '–') + '</div>' +
+        '<div><small>Prepreka</small>' + esc(a.obstacle || '–') + '</div><div><small>Spreman da uloži</small>' + esc(a.ready || '–') + '</div></div>' +
+        '<div class="ctl"><select data-act="status">' + Object.keys(STATUS).map(function (k) {
+          return '<option value="' + k + '"' + (l.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>';
+        }).join('') + '</select>' +
+        '<textarea data-act="note" placeholder="Napomena">' + esc(l.note || '') + '</textarea>' +
+        '<button class="btn ghost" data-act="del">Obriši</button></div>' +
+        '<div class="sms" style="margin-top:8px">SMS potvrda klijentu: ' + smsLabel(l.sms && l.sms.client) + ' · obaveštenje tebi: ' + smsLabel(l.sms && l.sms.owner) + '</div></div>';
+    }).join('');
+  }
+
+  function load() {
+    return api('GET').then(function (j) {
+      if (j._status === 401) { logout('Pogrešna lozinka.'); return; }
+      if (!j.ok) return;
+      leads = j.leads || [];
+      $('warn').innerHTML = j.hasDb ? '' : '<div class="warn">Baza nije povezana: prijave se čuvaju samo privremeno. Poveži Upstash Redis u Vercelu (uputstvo u README fajlu).</div>';
+      render();
+    }).catch(function () {});
+  }
+
+  function login() {
+    pass = $('pass').value;
+    if (!pass) return;
+    api('GET').then(function (j) {
+      if (j._status === 401) { $('lerr').textContent = 'Pogrešna lozinka.'; return; }
+      try { sessionStorage.setItem('crm', pass); } catch (e) {}
+      $('login').hidden = true; $('app').hidden = false;
+      leads = j.leads || [];
+      $('warn').innerHTML = j.hasDb ? '' : '<div class="warn">Baza nije povezana: prijave se čuvaju samo privremeno. Poveži Upstash Redis u Vercelu (uputstvo u README fajlu).</div>';
+      render();
+      timer = setInterval(load, 30000);
+    }).catch(function () { $('lerr').textContent = 'Greška u vezi. Pokušaj ponovo.'; });
+  }
+  function logout(msg) {
+    try { sessionStorage.removeItem('crm'); } catch (e) {}
+    clearInterval(timer); pass = '';
+    $('app').hidden = true; $('login').hidden = false; $('pass').value = '';
+    $('lerr').textContent = typeof msg === 'string' ? msg : '';
+  }
+
+  $('enter').addEventListener('click', login);
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  $('logout').addEventListener('click', function () { logout(); });
+  $('refresh').addEventListener('click', load);
+  $('q').addEventListener('input', render);
+  $('chips').addEventListener('click', function (e) { var f = e.target.dataset.f; if (f) { filter = f; render(); } });
+
+  $('list').addEventListener('change', function (e) {
+    var card = e.target.closest('.lead'); if (!card) return;
+    var id = card.dataset.id;
+    if (e.target.dataset.act === 'status') {
+      api('PATCH', '', { id: id, status: e.target.value }).then(function (j) {
+        if (j.ok) { leads = leads.map(function (l) { return l.id === id ? j.lead : l; }); render(); }
+      });
+    } else if (e.target.dataset.act === 'note') {
+      api('PATCH', '', { id: id, note: e.target.value }).then(function (j) {
+        if (j.ok) leads = leads.map(function (l) { return l.id === id ? j.lead : l; });
+      });
+    }
+  });
+  $('list').addEventListener('click', function (e) {
+    if (e.target.dataset.act !== 'del') return;
+    var card = e.target.closest('.lead'), id = card.dataset.id;
+    if (e.target.dataset.sure !== '1') {
+      e.target.dataset.sure = '1'; e.target.textContent = 'Klikni opet za brisanje';
+      setTimeout(function () { e.target.dataset.sure = ''; e.target.textContent = 'Obriši'; }, 3000);
+      return;
+    }
+    api('DELETE', '?id=' + encodeURIComponent(id)).then(function (j) {
+      if (j.ok) { leads = leads.filter(function (l) { return l.id !== id; }); render(); }
+    });
+  });
+
+  try { var saved = sessionStorage.getItem('crm'); if (saved) { $('pass').value = saved; login(); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
