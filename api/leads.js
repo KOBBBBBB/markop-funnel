@@ -17,7 +17,18 @@ function authorized(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
+const ALLOWED_ORIGINS = ['https://kobbbbbb.github.io'];
+
 module.exports = async (req, res) => {
+  // CRM stranica sa GitHub Pages kopije poziva ovaj API sa druge domene
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-CRM-Password');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (!authorized(req)) return res.status(401).json({ ok: false, error: 'Pogrešna lozinka' });
   try {
     if (req.method === 'GET') {

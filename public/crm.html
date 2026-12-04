@@ -83,7 +83,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function api(method, path, body) {
-    return fetch('/api/leads' + (path || ''), {
+    return fetch((/github\.io$/.test(location.hostname) ? 'https://marko-petrovic.vercel.app' : '') + '/api/leads' + (path || ''), {
       method: method,
       headers: { 'Content-Type': 'application/json', 'x-crm-password': pass },
       body: body ? JSON.stringify(body) : undefined
