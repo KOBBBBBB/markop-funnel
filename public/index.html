@@ -4,115 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marko Petrović | Online mentorstvo, plan treninga i ishrane</title>
-<meta name="description" content="Licencirani IFBB fitness trener. Online mentorstvo, plan treninga i ishrane. Pošalji prijavu za manje od minut.">
+<meta name="description" content="Licencirani IFBB trener Marko Petrović. Online mentorstvo sa planom treninga i ishrane. Prijava traje manje od minut.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0b">
 <meta property="og:title" content="Marko Petrović | Online mentorstvo">
-<meta property="og:description" content="Plan treninga i ishrane koji zaista radi. Prijavi se za manje od minut.">
+<meta property="og:description" content="Plan treninga i ishrane i vođenje korak po korak. Prijava traje manje od minut.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b0b; --card:#151515; --line:#2a2a2a; --txt:#f4f4f2; --mut:#9a9a94;
+    --bg:#0b0b0b; --card:#151515; --line:#2a2a2a; --txt:#f4f4f2; --mut:#a3a39d;
     --acc:#ffd21f; --acc-d:#e6bb00; --err:#ff6b5e;
+    --space-section:96px; --max:1100px;
+    --h1:clamp(44px,9.5vw,84px); --h2:clamp(32px,5.5vw,52px);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,sans-serif}
   /* pozadina: mreza kvadrata */
   body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    -webkit-mask-image:radial-gradient(ellipse 100% 75% at 50% 20%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 110% 85% at 50% 30%,#000 35%,transparent 100%)}
+    -webkit-mask-image:radial-gradient(ellipse 110% 85% at 50% 30%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 110% 85% at 50% 30%,#000 35%,transparent 100%)}
   body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px}
   body::after{background-image:linear-gradient(rgba(255,210,31,.028),rgba(255,210,31,.028)),linear-gradient(rgba(255,210,31,.02),rgba(255,210,31,.02)),linear-gradient(rgba(255,255,255,.015),rgba(255,255,255,.015)),linear-gradient(rgba(255,210,31,.022),rgba(255,210,31,.022)),linear-gradient(rgba(255,255,255,.012),rgba(255,255,255,.012));
     background-size:64px 64px;background-repeat:no-repeat;background-position:128px 192px,832px 64px,448px 320px,1088px 384px,256px 512px}
-  @media(max-width:700px){body::before{background-size:44px 44px}body::after{background-size:44px 44px;background-position:44px 132px,220px 44px,132px 264px,264px 396px,0 528px}}
   body.lock{overflow:hidden}
-  img{display:block;max-width:100%}
-  h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
-  em{font-style:normal;color:var(--acc)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;letter-spacing:.01em}
+  em{color:var(--acc);font-style:normal}
+  p{max-width:65ch}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--acc);color:#111;padding:10px 14px;border-radius:8px;z-index:100;font-weight:600}
+  .skip:focus{left:8px}
 
-  /* gornja traka */
-  .top{position:sticky;top:0;z-index:30;background:rgba(11,11,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid #1d1d1d}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{font-family:Anton,sans-serif;letter-spacing:.06em;font-size:19px;text-transform:uppercase}
-  .brand span{color:var(--acc)}
-
-  .btn{display:inline-block;background:var(--acc);color:#111;border:0;border-radius:14px;padding:17px 26px;
-    font:700 16px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;transition:transform .12s,background .15s}
-  .btn:hover{background:var(--acc-d)} .btn:active{transform:scale(.98)}
-  .btn[disabled]{opacity:.6;cursor:wait}
-  .btn.sm{padding:10px 18px;font-size:14px;border-radius:10px}
-  .btn.block{display:block;width:100%}
+  .btn{display:inline-block;min-height:48px;background:var(--acc);color:#111;border:0;border-radius:8px;padding:14px 26px;
+    font:700 16px/1.2 Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--acc-d)}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   .btn.ghost:hover{border-color:var(--acc);background:transparent}
+  .btn.block{display:block;width:100%}
 
-  /* hero */
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,11,11,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.02em;text-decoration:none}
+  .top .btn{min-height:44px;padding:10px 20px}
+
   .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,rgba(255,210,31,.13),transparent 55%)}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:end;min-height:min(86vh,720px);padding-top:40px}
-  .hero-copy{padding:20px 0 56px;align-self:center}
-  .badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--acc);border:1px solid rgba(255,210,31,.4);padding:5px 12px;border-radius:999px;margin-bottom:18px}
-  .hero h1{font-size:clamp(40px,6.4vw,72px)}
-  .hero p.lead{color:#c9c9c2;font-size:18px;margin:18px 0 28px;max-width:30em}
-  .hero-photo{position:relative;align-self:end;justify-self:center;width:100%;max-width:500px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:40px}
+  .tag{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:18px}
+  .hero h1{font-size:var(--h1);margin-bottom:24px}
+  .lead{color:#d6d6d0;font-size:19px;margin-bottom:34px}
+  .note{color:var(--mut);font-size:14px;margin-top:14px}
+  .hero-photo{justify-self:center;width:100%;max-width:500px}
   .hero-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%),linear-gradient(to left,transparent 0,#000 12%);
     -webkit-mask-composite:source-in,source-in;
     mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%),linear-gradient(to left,transparent 0,#000 12%);
     mask-composite:intersect}
-  .note{color:var(--mut);font-size:13px;margin-top:12px}
 
-  /* sekcije */
-  section.blk{padding:64px 0}
-  section.blk h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
-  section.blk .sub{color:var(--mut);max-width:34em;margin-bottom:30px}
-  .center{text-align:center} .center .sub{margin-left:auto;margin-right:auto}
+  section{border-top:1px solid var(--line);padding:var(--space-section) 0}
+  section h2{font-size:var(--h2);margin-bottom:40px;max-width:16em}
 
-  .proof{border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d;background:rgba(14,14,14,.72)}
-  .proof .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:center;padding-top:22px;padding-bottom:22px}
-  .proof b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--acc);letter-spacing:.03em;margin-right:8px}
-  .proof div{color:#c9c9c2;font-size:15px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .fact{display:flex;gap:16px;align-items:flex-start;padding:0 28px}
+  .fact:first-child{padding-left:0}
+  .fact+.fact{border-left:1px solid var(--line)}
+  .fact svg{flex:none;width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+  .fact b{display:block;font-size:18px;margin-bottom:2px}
+  .fact span{color:var(--mut);font-size:15px}
+  .facts-sec{padding:48px 0}
 
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-  .card .n{font-family:Anton,sans-serif;font-size:34px;color:var(--acc);line-height:1}
-  .card h3{font-size:22px;margin:14px 0 8px}
-  .card p{color:var(--mut);font-size:15px}
+  .rows{border-top:1px solid var(--line)}
+  .rowi{display:grid;grid-template-columns:90px 260px 1fr;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+  .rowi .n{font-family:Anton,sans-serif;font-size:34px;color:var(--acc)}
+  .rowi h3{font-size:28px}
+  .rowi p{color:#d6d6d0}
 
+  .res{background:rgba(14,14,14,.72);border-bottom:1px solid var(--line)}
+  .res h2{text-align:center;margin-left:auto;margin-right:auto}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .shots figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111;transition:border-color .2s,transform .2s}
+  .shots figure:hover{border-color:rgba(255,210,31,.45);transform:translateY(-3px)}
+  .shots img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;font-size:14px;font-weight:600;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:left}
+  .more{margin-top:36px;text-align:center}
+  .car-nav{display:none;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+  .car-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,opacity .15s}
+  .car-btn:hover{border-color:var(--acc)}
+  .car-btn:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+  .car-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .car-dots{display:flex;gap:8px}
+  .car-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#3a3a3a;cursor:pointer;transition:background .15s,width .15s}
+  .car-dots button.on{background:var(--acc);width:22px;border-radius:8px}
 
-  /* klijenti */
-  .tmark{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffb98a;
-    border:1px dashed #6b3b1f;border-radius:999px;padding:4px 10px;margin-bottom:16px}
-  .chat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-  .bubble{background:#232323;border-radius:20px 20px 20px 6px;padding:16px 18px;font-size:15px;color:#ececea;position:relative}
-  .bubble small{display:block;color:var(--mut);font-size:12px;margin-bottom:6px}
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .shots figure{margin:0}
-  .slot{border:1.5px dashed #34342e;border-radius:18px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
-    text-align:center;color:#6d6d66;font-size:14px;padding:18px;background:repeating-linear-gradient(135deg,#101010 0 12px,#0d0d0d 12px 24px)}
-  .slot img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-  .slot.real{border:0;padding:0;background:#111;overflow:hidden;position:relative}
-  .slot.real figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:14px;font-weight:600;color:#fff;
-    background:linear-gradient(transparent,rgba(0,0,0,.78));text-align:left}
+  .steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:90px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);font-size:19px}
+  .steps li::before{content:counter(s);font-family:Anton,sans-serif;font-size:34px;line-height:1.1;color:var(--acc)}
 
-  .say{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-  .say-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:#111}
-  .say-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .say-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,.55),transparent 45%)}
-  .say .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
-  .say blockquote{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.15;font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}
-  .say p{color:#c9c9c2;font-size:17px;margin-bottom:8px;max-width:30em}
-  .say .sig{color:var(--mut);font-size:14px;margin:14px 0 26px;display:flex;align-items:center;gap:7px}
-  .say .sig .vf{width:20px;height:20px;flex:none}
-  .final{background:radial-gradient(ellipse at 50% 120%,rgba(255,210,31,.16),transparent 60%);border-top:1px solid #1d1d1d}
-  footer{text-align:center;color:#6a6a64;font-size:13px;padding:28px 20px 90px}
-  footer a{color:var(--acc);text-decoration:none}
+  .say .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .say img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+  .say .tag{margin-bottom:14px}
+  .say h2{margin-bottom:24px;max-width:14em}
+  .say p{margin-bottom:14px;color:#d6d6d0}
+  .sig{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;margin:20px 0 30px}
+  .sig svg{width:20px;height:20px;flex:none}
 
-  /* mobilna traka */
+  .final{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(255,210,31,.16),transparent 60%)}
+  .final h2{margin:0 auto 20px;max-width:12em}
+  .final p{margin:0 auto 32px;color:#d6d6d0}
+
+  footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;color:var(--mut);font-size:14px}
+  footer a{color:var(--txt)}
+
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(transparent,rgba(11,11,11,.95) 40%);transform:translateY(120%);transition:transform .3s;display:none}
+    background:var(--bg);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .3s;display:none}
   .sticky.on{transform:none}
 
   /* kviz */
@@ -131,7 +140,7 @@
   .step h2{font-size:clamp(28px,7.5vw,38px);margin-bottom:22px}
   .opts{display:grid;gap:12px}
   .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--txt);
-    border:1.5px solid var(--line);border-radius:14px;padding:17px 18px;font:600 16px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+    border:1.5px solid var(--line);border-radius:8px;padding:17px 18px;font:600 16px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
   .opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #4a4a4a;transition:.15s}
   .opt:hover{border-color:var(--acc)} .opt:active{transform:scale(.985)}
   .opt.sel{border-color:var(--acc);background:#1d1b10}
@@ -139,7 +148,7 @@
   .field{margin-bottom:14px}
   label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:7px}
   input[type=text],input[type=tel]{width:100%;background:var(--card);color:var(--txt);border:1.5px solid var(--line);
-    border-radius:14px;padding:17px 18px;font:500 17px Inter,sans-serif;outline:0;transition:border-color .15s}
+    border-radius:8px;padding:17px 18px;font:500 17px Inter,sans-serif;outline:0;transition:border-color .15s}
   input:focus{border-color:var(--acc)} input.bad{border-color:var(--err)}
   .err{color:var(--err);font-size:14px;min-height:20px;margin:4px 0 10px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -154,92 +163,124 @@
   .lead2{color:var(--mut);font-size:17px;margin:0 0 26px}
   .qnote{color:var(--mut);font-size:13px;text-align:center;margin-top:14px}
 
-  @media (max-width:820px){
-    .hero .wrap{grid-template-columns:1fr;gap:0;min-height:0;padding-top:24px}
-    .hero-copy{padding:0 0 26px;position:relative;z-index:2;margin-top:-34%}
-    .hero-photo{max-width:440px;order:-1;margin-top:0;justify-self:center}
+
+  @media (max-width:768px){
+    :root{--space-section:56px}
+    .hero .wrap{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:24px}
+    body::before{background-size:44px 44px}body::after{background-size:44px 44px;background-position:44px 132px,220px 44px,132px 264px,264px 396px,0 528px}
+    .hero-photo{order:2;max-width:440px}
     .hero-photo img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
-    .cards,.chat{grid-template-columns:1fr}
-    .say{grid-template-columns:1fr;gap:24px}
-    .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px}
-    .shots figure{flex:0 0 72%;scroll-snap-align:center}
-    .slot{font-size:13px;padding:8px}
-    section.blk{padding:46px 0}
-    .sticky{display:block}
     .hero .btn{display:block;width:100%}
+    .facts{grid-template-columns:1fr;gap:22px}
+    .fact,.fact:first-child{padding:0}
+    .fact+.fact{border-left:0;border-top:1px solid var(--line);padding-top:22px}
+    .rowi{grid-template-columns:1fr;gap:6px;padding:24px 0}
+    .rowi .n{font-size:28px}
+    .shots{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px 8px}
+    .shots figure:hover{transform:none}
+    .shots{scrollbar-width:none;-ms-overflow-style:none}
+    .shots::-webkit-scrollbar{display:none}
+    .car-nav{display:flex}
+    .shots figure{flex:0 0 78%;scroll-snap-align:center}
+    .steps li{grid-template-columns:48px 1fr;gap:14px;font-size:17px}
+    .say .wrap{grid-template-columns:1fr;gap:28px}
+    .sticky{display:block}
+    footer{padding-bottom:96px}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
 
-<div class="top"><div class="wrap">
-  <div class="brand">Marko <span>Petrović</span></div>
-  <button class="btn sm" data-open>Prijavi se</button>
-</div></div>
-
-<header class="hero"><div class="wrap">
-  <div class="hero-copy">
-    <span class="badge">Online mentorstvo</span>
-    <h1>Prijavi se i upoznaj <em>sebe kakvog još ne poznaješ</em></h1>
-    <p class="lead">Radi sa licenciranim IFBB trenerom Markom Petrovićem. Odgovori na nekoliko kratkih pitanja i Marko će ti se javiti.</p>
-    <button class="btn" id="heroCta" data-open>Prijavi se za mentorstvo</button>
-    <p class="note">Traje manje od minut.</p>
-  </div>
-  <div class="hero-photo"><img src="img/hero.jpg" alt="Marko Petrović na bodybuilding pozornici" fetchpriority="high"></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Marko <em>Petrović</em></a>
+  <button class="btn" data-open>Prijavi se</button>
 </div></header>
 
-<div class="proof"><div class="wrap">
-  <div><b>2×</b>bronza u juniorskom bodybuildingu (+75 kg)</div>
-  <div><b>IFBB</b>licencirani fitness trener</div>
-  <div><b>Online</b>mentorstvo, gde god da si</div>
-</div></div>
-
-<section class="blk"><div class="wrap">
-  <h2>Šta <em>dobijaš</em></h2>
-  <p class="sub">Plan treninga, plan ishrane i Marko koji te vodi.</p>
-  <div class="cards">
-    <div class="card"><div class="n">01</div><h3>Plan treninga</h3><p>Marko ga piše prema tvom cilju i iskustvu, pa u teretani tačno znaš šta radiš.</p></div>
-    <div class="card"><div class="n">02</div><h3>Plan ishrane</h3><p>Jasan i izvodljiv, bez komplikacija i bez gladovanja.</p></div>
-    <div class="card"><div class="n">03</div><h3>Online mentorstvo</h3><p>Marko te vodi korak po korak do cilja.</p></div>
+<main id="sadrzaj">
+<section class="hero" style="border-top:0;padding:0"><div class="wrap">
+  <div class="hero-copy">
+    <p class="tag">Online mentorstvo</p>
+    <h1>Prijavi se i upoznaj <em>sebe kakvog još ne poznaješ</em></h1>
+    <p class="lead">Marko Petrović je licencirani IFBB trener. Piše ti plan treninga i ishrane i vodi te online, korak po korak.</p>
+    <button class="btn" id="heroCta" data-open>Prijavi se za mentorstvo</button>
+    <p class="note">Prijava traje manje od minut.</p>
   </div>
-  <div style="margin-top:28px"><button class="btn" data-open>Hoću plan za sebe</button></div>
+  <div class="hero-photo"><img src="img/hero.jpg" alt="Marko Petrović na bodybuilding pozornici sa medaljom" width="900" height="1117" fetchpriority="high"></div>
 </div></section>
 
-<section class="blk" style="background:rgba(14,14,14,.72);border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d"><div class="wrap">
-  <div class="center">
-    <h2>Zadovoljni <em>klijenti</em></h2>
-    <p class="sub">Rezultati Markovih klijenata.</p>
+<section class="facts-sec"><div class="wrap"><div class="facts">
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>
+    <div><b>Dve bronze</b><span>u juniorskom bodybuildingu, kategorija +75&nbsp;kg</span></div>
   </div>
-  <div class="shots" id="shots"></div>
-  <div class="center" style="margin-top:34px"><span class="tmark" id="tmark">Primer poruka, zameni pravim porukama</span></div>
-  <div class="chat" id="chat"></div>
-  <div class="center" style="margin-top:34px"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još utisaka na Instagramu</a></div>
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><b>IFBB licenca</b><span>Marko je licencirani fitness trener</span></div>
+  </div>
+  <div class="fact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    <div><b>Online</b><span>mentorstvo, gde god da si</span></div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
+  <h2>Šta dobijaš od Marka</h2>
+  <div class="rows">
+    <div class="rowi"><span class="n">01</span><h3>Plan treninga</h3><p>Marko ga piše prema tvom cilju i iskustvu, pa u teretani tačno znaš šta radiš.</p></div>
+    <div class="rowi"><span class="n">02</span><h3>Plan ishrane</h3><p>Jasan i izvodljiv, bez komplikacija i bez gladovanja.</p></div>
+    <div class="rowi"><span class="n">03</span><h3>Vođenje</h3><p>Marko te vodi korak po korak do cilja.</p></div>
+  </div>
 </div></section>
 
-<section class="blk"><div class="wrap say">
-  <div class="say-img"><img src="img/sunset.jpg" alt="Marko Petrović u pozi na zalasku sunca" loading="lazy"></div>
+<section class="res"><div class="wrap">
+  <h2>Rezultati Markovih klijenata</h2>
+  <div class="shots">
+    <figure><img src="img/client1.jpg" alt="Rezultat klijenta: struk -15 cm, -7 kg, biceps +2 cm" loading="lazy" width="800" height="1000"></figure>
+    <figure><img src="img/client2.jpg" alt="Rezultat klijenta: promena za devet meseci" loading="lazy" width="800" height="1000"><figcaption>Od avgusta do maja: +15&nbsp;kg</figcaption></figure>
+    <figure><img src="img/client3.jpg" alt="Rezultat klijenta: ista osoba pre i posle" loading="lazy" width="800" height="1000"></figure>
+  </div>
+  <div class="car-nav" id="carNav">
+    <button class="car-btn" id="carPrev" aria-label="Prethodni rezultat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car-dots" id="carDots"></div>
+    <button class="car-btn" id="carNext" aria-label="Sledeći rezultat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="more"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još rezultata na Instagramu</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Prijava u tri koraka</h2>
+  <ol class="steps">
+    <li>Odgovoriš na četiri pitanja o cilju, iskustvu i onome što te koči.</li>
+    <li>Upišeš ime, broj telefona i Instagram.</li>
+    <li>Stiže ti SMS potvrda, a Marko ti se javlja čim pregleda prijavu.</li>
+  </ol>
+</div></section>
+
+<section class="say"><div class="wrap">
+  <img src="img/sunset.jpg" alt="Marko Petrović u pozi na zalasku sunca" loading="lazy" width="837" height="836">
   <div>
-    <div class="eyebrow">Marko na delu</div>
-    <blockquote>Forma o kojoj sanjaš počinje planom i radom.</blockquote>
+    <p class="tag">Marko na delu</p>
+    <h2>Forma o kojoj sanjaš počinje planom i radom.</h2>
     <p>Ja ti dajem plan treninga i ishrane i vodim te korak po korak. Ti donosi samo odluku da počneš.</p>
     <p>Prijavi se i zajedno ćemo te dovesti do forme o kojoj sanjaš.</p>
-    <div class="sig"><span>Marko Petrović, IFBB trener</span><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Verifikovan"><path fill="#ffd21f" d="M12.00 0.70 L13.14 1.12 L14.10 2.14 L14.88 3.15 L15.71 3.66 L16.82 3.64 L18.20 3.47 L19.50 3.67 L20.33 4.50 L20.53 5.80 L20.36 7.17 L20.34 8.29 L20.85 9.12 L21.86 9.90 L22.88 10.86 L23.30 12.00 L22.88 13.14 L21.86 14.10 L20.85 14.88 L20.34 15.71 L20.36 16.82 L20.53 18.20 L20.33 19.50 L19.50 20.33 L18.20 20.53 L16.82 20.36 L15.71 20.34 L14.88 20.85 L14.10 21.86 L13.14 22.88 L12.00 23.30 L10.86 22.88 L9.90 21.86 L9.12 20.85 L8.29 20.34 L7.17 20.36 L5.80 20.53 L4.50 20.33 L3.67 19.50 L3.47 18.20 L3.64 16.83 L3.66 15.71 L3.15 14.88 L2.14 14.10 L1.12 13.14 L0.70 12.00 L1.12 10.86 L2.14 9.90 L3.15 9.12 L3.66 8.29 L3.64 7.17 L3.47 5.80 L3.67 4.50 L4.50 3.67 L5.80 3.47 L7.17 3.64 L8.29 3.66 L9.12 3.15 L9.90 2.14 L10.86 1.12 L12.00 0.70Z"/><path fill="none" stroke="#0b0b0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 12.4l3.2 3.2 6-6.4"/></svg></div>
+    <div class="sig"><span>Marko Petrović, IFBB trener</span><svg  viewBox="0 0 24 24" role="img" aria-label="Verifikovan"><path fill="#ffd21f" d="M12.00 0.70 L13.14 1.12 L14.10 2.14 L14.88 3.15 L15.71 3.66 L16.82 3.64 L18.20 3.47 L19.50 3.67 L20.33 4.50 L20.53 5.80 L20.36 7.17 L20.34 8.29 L20.85 9.12 L21.86 9.90 L22.88 10.86 L23.30 12.00 L22.88 13.14 L21.86 14.10 L20.85 14.88 L20.34 15.71 L20.36 16.82 L20.53 18.20 L20.33 19.50 L19.50 20.33 L18.20 20.53 L16.82 20.36 L15.71 20.34 L14.88 20.85 L14.10 21.86 L13.14 22.88 L12.00 23.30 L10.86 22.88 L9.90 21.86 L9.12 20.85 L8.29 20.34 L7.17 20.36 L5.80 20.53 L4.50 20.33 L3.67 19.50 L3.47 18.20 L3.64 16.83 L3.66 15.71 L3.15 14.88 L2.14 14.10 L1.12 13.14 L0.70 12.00 L1.12 10.86 L2.14 9.90 L3.15 9.12 L3.66 8.29 L3.64 7.17 L3.47 5.80 L3.67 4.50 L4.50 3.67 L5.80 3.47 L7.17 3.64 L8.29 3.66 L9.12 3.15 L9.90 2.14 L10.86 1.12 L12.00 0.70Z"/><path fill="none" stroke="#0b0b0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 12.4l3.2 3.2 6-6.4"/></svg></div>
     <button class="btn" data-open>Hoću do svoje forme</button>
   </div>
 </div></section>
 
-<section class="blk final center"><div class="wrap">
+<section class="final"><div class="wrap">
   <h2>Počni <em>prijavom</em></h2>
-  <p class="sub">Prijava traje manje od minut. Potvrdu dobijaš SMS porukom, a Marko ti se javlja čim pregleda prijavu.</p>
-  <button class="btn" data-open style="min-width:260px">Prijavi se za mentorstvo</button>
+  <p>Prijava traje manje od minut. Potvrdu dobijaš SMS porukom, a Marko ti se javlja čim pregleda prijavu.</p>
+  <button class="btn" data-open>Prijavi se za mentorstvo</button>
 </div></section>
+</main>
 
 <footer>© Marko Petrović · <a href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Prati Marka na Instagramu</a></footer>
 
 <div class="sticky" id="sticky"><button class="btn block" data-open>Prijavi se za mentorstvo</button></div>
 
-<!-- KVIZ -->
 <div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Prijava">
   <div class="qhead"><div class="brand">Marko <span>Petrović</span></div><button class="x" id="qclose" aria-label="Zatvori">×</button></div>
   <div class="qmain">
@@ -326,44 +367,6 @@
 </div>
 
 <script>
-/* ===== ZADOVOLJNI KLIJENTI =====
-   Zameni primere pravim porukama i slikama, pa stavi sample:false (nestaje oznaka "Primer").
-   text: poruka klijenta, who: potpis, shots: putanje do slika rezultata (npr. "img/klijent1.jpg") */
-var TESTIMONIALS = {
-  sample: true, /* odnosi se na poruke ispod: kad ubaciš prave, stavi false */
-  messages: [
-    { who: 'Klijent', text: 'Prvi put znam tačno šta radim u teretani i zašto. Napredak se vidi iz nedelje u nedelju.' },
-    { who: 'Klijentkinja', text: 'Plan ishrane je konačno nešto što mogu da pratim bez komplikacija.' },
-    { who: 'Klijent', text: 'Dobio sam plan koji odgovara mom rasporedu. Najbolja odluka koju sam doneo za sebe.' }
-  ],
-  /* slike rezultata (do 3): { src, cap } cap je opcioni natpis */
-  shots: [
-    { src: 'img/client1.jpg', alt: 'Rezultat klijenta: struk -15 cm, -7 kg, biceps +2 cm' },
-    { src: 'img/client2.jpg', alt: 'Rezultat klijenta: promena za devet meseci', cap: 'Od avgusta do maja: +15 kg' },
-    { src: 'img/client3.jpg', alt: 'Rezultat klijenta: ista osoba pre i posle' }
-  ]
-};
-(function () {
-  /* izmišljene poruke se ne prikazuju na sajtu: pojave se tek kad stavis sample:false uz prave poruke */
-  var tm = document.getElementById('tmark'); tm.parentNode.style.display = 'none';
-  document.getElementById('chat').style.display = TESTIMONIALS.sample ? 'none' : '';
-  if (!TESTIMONIALS.sample) document.getElementById('chat').innerHTML = TESTIMONIALS.messages.map(function (m) {
-    var t = document.createElement('div'); t.className = 'bubble';
-    var s = document.createElement('small'); s.textContent = m.who;
-    t.appendChild(s); t.appendChild(document.createTextNode(m.text)); return t.outerHTML;
-  }).join('');
-  var shots = document.getElementById('shots'); shots.innerHTML = '';
-  for (var i = 0; i < 3; i++) {
-    var d = document.createElement('figure'); d.className = 'slot'; var x = TESTIMONIALS.shots[i];
-    if (x) {
-      d.className = 'slot real';
-      var im = document.createElement('img'); im.src = x.src; im.alt = x.alt || 'Rezultat klijenta'; im.loading = 'lazy'; d.appendChild(im);
-      if (x.cap) { var c = document.createElement('figcaption'); c.textContent = x.cap; d.appendChild(c); }
-    } else d.textContent = 'Ovde ide rezultat klijenta';
-    shots.appendChild(d);
-  }
-})();
-
 /* ===== KVIZ ===== */
 (function () {
   var order = ['goal','experience','obstacle','ready','name','phone','ig','done'];
@@ -466,6 +469,26 @@ var TESTIMONIALS = {
         submit.disabled = false; submit.textContent = 'Pošalji prijavu';
       });
   });
+
+  /* rezultati: listanje strelicama i tačkicama (mobilni) */
+  (function () {
+    var box = document.querySelector('.shots'); if (!box) return;
+    var figs = box.querySelectorAll('figure'), prev = document.getElementById('carPrev'), next = document.getElementById('carNext'), dots = document.getElementById('carDots');
+    var idx = 0;
+    function pos(i) { return figs[i].offsetLeft - (box.clientWidth - figs[i].offsetWidth) / 2; }
+    function go(i) { idx = Math.max(0, Math.min(figs.length - 1, i)); box.scrollTo({ left: pos(idx), behavior: 'smooth' }); mark(); }
+    function mark() { prev.disabled = idx === 0; next.disabled = idx === figs.length - 1; dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === idx); }); }
+    figs.forEach(function (f, k) { var d = document.createElement('button'); d.setAttribute('aria-label', 'Rezultat ' + (k + 1)); d.addEventListener('click', function () { go(k); }); dots.appendChild(d); });
+    prev.addEventListener('click', function () { go(idx - 1); });
+    next.addEventListener('click', function () { go(idx + 1); });
+    var t; box.addEventListener('scroll', function () {
+      clearTimeout(t); t = setTimeout(function () {
+        var best = 0, d = 1e9; figs.forEach(function (f, k) { var x = Math.abs(pos(k) - box.scrollLeft); if (x < d) { d = x; best = k; } });
+        idx = best; mark();
+      }, 80);
+    }, { passive: true });
+    mark();
+  })();
 
   /* mobilna traka sa dugmetom: pojavljuje se kad hero dugme izađe iz vidokruga */
   var st = document.getElementById('sticky'), hc = document.getElementById('heroCta');
