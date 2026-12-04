@@ -51,7 +51,7 @@
 </style>
 </head>
 <body>
-<div class="wrap" id="login">
+<div class="wrap" id="login" hidden>
   <h1>Marko <span>CRM</span></h1>
   <input id="pass" type="password" placeholder="Lozinka" autocomplete="current-password">
   <button class="btn" id="enter" style="width:100%">Uđi</button>
@@ -61,7 +61,7 @@
 <div class="wrap" id="app" hidden>
   <div class="top">
     <h1>Prijave <span>· Marko Petrović</span></h1>
-    <div style="display:flex;gap:8px"><button class="btn ghost" id="refresh">Osveži</button><button class="btn ghost" id="logout">Izloguj se</button></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="refresh">Osveži</button></div>
   </div>
   <div id="warn"></div>
   <div class="stats">
@@ -154,14 +154,14 @@
   function login() {
     pass = $('pass').value;
     api('GET').then(function (j) {
-      if (j._status === 401) { $('lerr').textContent = 'Pogrešna lozinka.'; return; }
+      if (j._status === 401) { $('login').hidden = false; $('lerr').textContent = 'Pogrešna lozinka.'; return; }
       try { sessionStorage.setItem('crm', pass); } catch (e) {}
       $('login').hidden = true; $('app').hidden = false;
       leads = j.leads || [];
       $('warn').innerHTML = j.hasDb ? '' : '<div class="warn">Baza nije povezana: prijave se čuvaju samo privremeno. Poveži Upstash Redis u Vercelu (uputstvo u README fajlu).</div>';
       render();
       timer = setInterval(load, 30000);
-    }).catch(function () { $('lerr').textContent = 'Greška u vezi. Pokušaj ponovo.'; });
+    }).catch(function () { $('login').hidden = false; $('lerr').textContent = 'Greška u vezi. Pokušaj ponovo.'; });
   }
   function logout(msg) {
     try { sessionStorage.removeItem('crm'); } catch (e) {}
@@ -172,7 +172,6 @@
 
   $('enter').addEventListener('click', login);
   $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
-  $('logout').addEventListener('click', function () { logout(); });
   $('refresh').addEventListener('click', load);
   $('q').addEventListener('input', render);
   $('chips').addEventListener('click', function (e) { var f = e.target.dataset.f; if (f) { filter = f; render(); } });
