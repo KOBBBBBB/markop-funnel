@@ -20,6 +20,13 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  /* pozadina: mreza kvadrata */
+  body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse 110% 85% at 50% 30%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 110% 85% at 50% 30%,#000 35%,transparent 100%)}
+  body::before{background-image:linear-gradient(rgba(255,255,255,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.085) 1px,transparent 1px);background-size:64px 64px}
+  body::after{background-image:linear-gradient(rgba(255,210,31,.14),rgba(255,210,31,.14)),linear-gradient(rgba(255,210,31,.09),rgba(255,210,31,.09)),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),linear-gradient(rgba(255,210,31,.11),rgba(255,210,31,.11)),linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.06));
+    background-size:64px 64px;background-repeat:no-repeat;background-position:128px 192px,832px 64px,448px 320px,1088px 384px,256px 512px}
+  @media(max-width:700px){body::before{background-size:44px 44px}body::after{background-size:44px 44px;background-position:44px 132px,220px 44px,132px 264px,264px 396px,0 528px}}
   body.lock{overflow:hidden}
   img{display:block;max-width:100%}
   h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
@@ -65,7 +72,7 @@
   section.blk .sub{color:var(--mut);max-width:34em;margin-bottom:30px}
   .center{text-align:center} .center .sub{margin-left:auto;margin-right:auto}
 
-  .proof{border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d;background:#0e0e0e}
+  .proof{border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d;background:rgba(14,14,14,.72)}
   .proof .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:center;padding-top:22px;padding-bottom:22px}
   .proof b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--acc);letter-spacing:.03em;margin-right:8px}
   .proof div{color:#c9c9c2;font-size:15px}
@@ -112,7 +119,7 @@
 
   /* kviz */
   .quiz{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;overflow-y:auto;
-    background-image:radial-gradient(ellipse at 50% -10%,rgba(255,210,31,.12),transparent 55%)}
+    background-image:radial-gradient(ellipse at 50% -10%,rgba(255,210,31,.12),transparent 55%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
   .quiz.open{display:block}
   .qhead{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;padding:16px 20px}
   .x{background:none;border:0;color:var(--mut);font:500 28px/1 Inter,sans-serif;cursor:pointer;padding:4px 8px}
@@ -202,7 +209,7 @@
   <div style="margin-top:28px"><button class="btn" data-open>Hoću plan za sebe</button></div>
 </div></section>
 
-<section class="blk" style="background:#0e0e0e;border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d"><div class="wrap">
+<section class="blk" style="background:rgba(14,14,14,.72);border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d"><div class="wrap">
   <div class="center">
     <h2>Zadovoljni <em>klijenti</em></h2>
     <p class="sub">Rezultati Markovih klijenata.</p>
