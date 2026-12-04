@@ -214,7 +214,7 @@
   <div class="shots" id="shots"></div>
   <div class="center" style="margin-top:34px"><span class="tmark" id="tmark">Primer poruka, zameni pravim porukama</span></div>
   <div class="chat" id="chat"></div>
-  <div class="center" style="margin-top:12px"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još utisaka na Instagramu</a></div>
+  <div class="center" style="margin-top:34px"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još utisaka na Instagramu</a></div>
 </div></section>
 
 <section class="blk"><div class="wrap say">
@@ -344,8 +344,10 @@ var TESTIMONIALS = {
   ]
 };
 (function () {
-  document.getElementById('tmark').style.display = TESTIMONIALS.sample ? '' : 'none';
-  document.getElementById('chat').innerHTML = TESTIMONIALS.messages.map(function (m) {
+  /* izmišljene poruke se ne prikazuju na sajtu: pojave se tek kad stavis sample:false uz prave poruke */
+  var tm = document.getElementById('tmark'); tm.parentNode.style.display = 'none';
+  document.getElementById('chat').style.display = TESTIMONIALS.sample ? 'none' : '';
+  if (!TESTIMONIALS.sample) document.getElementById('chat').innerHTML = TESTIMONIALS.messages.map(function (m) {
     var t = document.createElement('div'); t.className = 'bubble';
     var s = document.createElement('small'); s.textContent = m.who;
     t.appendChild(s); t.appendChild(document.createTextNode(m.text)); return t.outerHTML;
