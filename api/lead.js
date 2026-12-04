@@ -68,7 +68,7 @@ module.exports = async (req, res) => {
   try { await store.saveLead(lead); } catch (e) { saved = false; console.error('store', e.message); }
 
   const clientMsg =
-    `Pozdrav! Tvoja prijava je primljena. ${TRAINER} ce ti se javiti u najkracem roku. Hvala na poverenju!`;
+    `Pozdrav, tvoja prijava je primljena. ${TRAINER} ce ti se javiti cim je pregleda.`;
   const ownerMsg =
     `Nova prijava: ${ascii(lead.name)}, ${phone}, IG @${ig}. Cilj: ${ascii(lead.answers.goal) || '-'}.`;
 
