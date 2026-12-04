@@ -8,8 +8,9 @@ const { cleanText } = require('../lib/util');
 
 const STATUSES = ['nova', 'kontaktirana', 'poziv', 'klijent', 'odustala'];
 
-// Lozinka CRM-a: 123 (po zelji vlasnika) ili CRM_PASSWORD sa Vercela
-const OWNER_PASSWORD = '123';
+// Lozinka CRM-a: u kodu je samo SHA-256 otisak (lozinka se iz njega ne moze procitati).
+// Dodatno vazi i CRM_PASSWORD sa Vercela.
+const OWNER_HASH = 'aa8d958d96442df771eadf01c75c9a762b7b7617c5d563351c894be4e84af08b';
 
 function sameHash(a, b) {
   const x = crypto.createHash('sha256').update(a).digest();
@@ -20,7 +21,8 @@ function sameHash(a, b) {
 function authorized(req) {
   const given = String(req.headers['x-crm-password'] || '');
   if (!given) return false;
-  if (sameHash(given, OWNER_PASSWORD)) return true;
+  const digest = crypto.createHash('sha256').update(given).digest();
+  if (crypto.timingSafeEqual(digest, Buffer.from(OWNER_HASH, 'hex'))) return true;
   const pass = process.env.CRM_PASSWORD;
   return !!pass && sameHash(given, pass);
 }
