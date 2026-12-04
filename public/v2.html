@@ -92,6 +92,14 @@
   .shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;font-size:14px;font-weight:600;color:#fff;
     background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:left}
   .more{margin-top:36px;text-align:center}
+  .car-nav{display:none;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+  .car-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,opacity .15s}
+  .car-btn:hover{border-color:var(--acc)}
+  .car-btn:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+  .car-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .car-dots{display:flex;gap:8px}
+  .car-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#3a3a3a;cursor:pointer;transition:background .15s,width .15s}
+  .car-dots button.on{background:var(--acc);width:22px;border-radius:8px}
 
   .steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
   .steps li{counter-increment:s;display:grid;grid-template-columns:90px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);font-size:19px}
@@ -170,6 +178,9 @@
     .rowi .n{font-size:28px}
     .shots{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px 8px}
     .shots figure:hover{transform:none}
+    .shots{scrollbar-width:none;-ms-overflow-style:none}
+    .shots::-webkit-scrollbar{display:none}
+    .car-nav{display:flex}
     .shots figure{flex:0 0 78%;scroll-snap-align:center}
     .steps li{grid-template-columns:48px 1fr;gap:14px;font-size:17px}
     .say .wrap{grid-template-columns:1fr;gap:28px}
@@ -229,6 +240,11 @@
     <figure><img src="img/client1.jpg" alt="Rezultat klijenta: struk -15 cm, -7 kg, biceps +2 cm" loading="lazy" width="800" height="1000"></figure>
     <figure><img src="img/client2.jpg" alt="Rezultat klijenta: promena za devet meseci" loading="lazy" width="800" height="1000"><figcaption>Od avgusta do maja: +15&nbsp;kg</figcaption></figure>
     <figure><img src="img/client3.jpg" alt="Rezultat klijenta: ista osoba pre i posle" loading="lazy" width="800" height="1000"></figure>
+  </div>
+  <div class="car-nav" id="carNav">
+    <button class="car-btn" id="carPrev" aria-label="Prethodni rezultat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car-dots" id="carDots"></div>
+    <button class="car-btn" id="carNext" aria-label="Sledeći rezultat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="more"><a class="btn ghost" href="https://www.instagram.com/markop.gym/" target="_blank" rel="noopener">Pogledaj još rezultata na Instagramu</a></div>
 </div></section>
@@ -453,6 +469,26 @@
         submit.disabled = false; submit.textContent = 'Pošalji prijavu';
       });
   });
+
+  /* rezultati: listanje strelicama i tačkicama (mobilni) */
+  (function () {
+    var box = document.querySelector('.shots'); if (!box) return;
+    var figs = box.querySelectorAll('figure'), prev = document.getElementById('carPrev'), next = document.getElementById('carNext'), dots = document.getElementById('carDots');
+    var idx = 0;
+    function pos(i) { return figs[i].offsetLeft - (box.clientWidth - figs[i].offsetWidth) / 2; }
+    function go(i) { idx = Math.max(0, Math.min(figs.length - 1, i)); box.scrollTo({ left: pos(idx), behavior: 'smooth' }); mark(); }
+    function mark() { prev.disabled = idx === 0; next.disabled = idx === figs.length - 1; dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === idx); }); }
+    figs.forEach(function (f, k) { var d = document.createElement('button'); d.setAttribute('aria-label', 'Rezultat ' + (k + 1)); d.addEventListener('click', function () { go(k); }); dots.appendChild(d); });
+    prev.addEventListener('click', function () { go(idx - 1); });
+    next.addEventListener('click', function () { go(idx + 1); });
+    var t; box.addEventListener('scroll', function () {
+      clearTimeout(t); t = setTimeout(function () {
+        var best = 0, d = 1e9; figs.forEach(function (f, k) { var x = Math.abs(pos(k) - box.scrollLeft); if (x < d) { d = x; best = k; } });
+        idx = best; mark();
+      }, 80);
+    }, { passive: true });
+    mark();
+  })();
 
   /* mobilna traka sa dugmetom: pojavljuje se kad hero dugme izađe iz vidokruga */
   var st = document.getElementById('sticky'), hc = document.getElementById('heroCta');
