@@ -203,13 +203,9 @@
     });
   });
 
-  // otvaranje preko tajnog linka: /crm#k=TAJNI_DEO (bez kucanja lozinke)
-  var fromLink = /[#&]k=([^&]+)/.exec(location.hash);
-  if (fromLink) { $('pass').value = decodeURIComponent(fromLink[1]); login(); }
-  else {
-    var saved = ''; try { saved = localStorage.getItem('crm') || ''; } catch (e) {}
-    $('pass').value = saved; if (saved) login(true); else $('login').hidden = false;
-  }
+  // CRM je otvoren, bez lozinke: odmah prikazi prijave
+  $('login').hidden = true; $('app').hidden = false; $('logout').hidden = true;
+  load(); timer = setInterval(load, 30000);
 })();
 </script>
 </body>

@@ -18,7 +18,11 @@ function sameHash(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
+// CRM je otvoren: svako ko ima link moze da udje (odluka vlasnika). Za povratak lozinke postavi OPEN_ACCESS na false.
+const OPEN_ACCESS = true;
+
 function authorized(req) {
+  if (OPEN_ACCESS) return true;
   const given = String(req.headers['x-crm-password'] || '');
   if (!given) return false;
   const digest = crypto.createHash('sha256').update(given).digest();
