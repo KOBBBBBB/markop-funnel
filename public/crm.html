@@ -61,7 +61,7 @@
 <div class="wrap" id="app" hidden>
   <div class="top">
     <h1>Prijave <span>· Marko Petrović</span></h1>
-    <div style="display:flex;gap:8px"><button class="btn ghost" id="refresh">Osveži</button></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="refresh">Osveži</button><button class="btn ghost" id="logout">Izloguj se</button></div>
   </div>
   <div id="warn"></div>
   <div class="stats">
@@ -151,11 +151,11 @@
     }).catch(function () {});
   }
 
-  function login() {
+  function login(silent) {
     pass = $('pass').value;
     api('GET').then(function (j) {
-      if (j._status === 401) { $('login').hidden = false; $('lerr').textContent = 'Pogrešna lozinka.'; return; }
-      try { sessionStorage.setItem('crm', pass); } catch (e) {}
+      if (j._status === 401) { $('login').hidden = false; $('lerr').textContent = silent === true ? '' : 'Pogrešna lozinka.'; return; }
+      try { localStorage.setItem('crm', pass); } catch (e) {}
       $('login').hidden = true; $('app').hidden = false;
       leads = j.leads || [];
       $('warn').innerHTML = j.hasDb ? '' : '<div class="warn">Baza nije povezana: prijave se čuvaju samo privremeno. Poveži Upstash Redis u Vercelu (uputstvo u README fajlu).</div>';
@@ -164,13 +164,14 @@
     }).catch(function () { $('login').hidden = false; $('lerr').textContent = 'Greška u vezi. Pokušaj ponovo.'; });
   }
   function logout(msg) {
-    try { sessionStorage.removeItem('crm'); } catch (e) {}
+    try { localStorage.removeItem('crm'); } catch (e) {}
     clearInterval(timer); pass = '';
     $('app').hidden = true; $('login').hidden = false; $('pass').value = '';
     $('lerr').textContent = typeof msg === 'string' ? msg : '';
   }
 
-  $('enter').addEventListener('click', login);
+  $('logout').addEventListener('click', function () { logout(); });
+  $('enter').addEventListener('click', function () { login(); });
   $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
   $('refresh').addEventListener('click', load);
   $('q').addEventListener('input', render);
@@ -206,8 +207,8 @@
   var fromLink = /[#&]k=([^&]+)/.exec(location.hash);
   if (fromLink) { $('pass').value = decodeURIComponent(fromLink[1]); login(); }
   else {
-    var saved = ''; try { saved = sessionStorage.getItem('crm') || ''; } catch (e) {}
-    $('pass').value = saved; login();   // bez lozinke: ulazi odmah
+    var saved = ''; try { saved = localStorage.getItem('crm') || ''; } catch (e) {}
+    $('pass').value = saved; if (saved) login(true); else $('login').hidden = false;
   }
 })();
 </script>

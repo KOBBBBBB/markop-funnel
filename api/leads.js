@@ -8,17 +8,21 @@ const { cleanText } = require('../lib/util');
 
 const STATUSES = ['nova', 'kontaktirana', 'poziv', 'klijent', 'odustala'];
 
-// Vlasnik je trazio CRM bez lozinke (pristup samo ko zna link). Za povratak lozinke: OPEN_ACCESS = false
-const OPEN_ACCESS = true;
+// Lozinka CRM-a: 123 (po zelji vlasnika) ili CRM_PASSWORD sa Vercela
+const OWNER_PASSWORD = '123';
+
+function sameHash(a, b) {
+  const x = crypto.createHash('sha256').update(a).digest();
+  const y = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(x, y);
+}
 
 function authorized(req) {
-  if (OPEN_ACCESS) return true;
-  const pass = process.env.CRM_PASSWORD;
   const given = String(req.headers['x-crm-password'] || '');
-  if (!pass || !given) return false;
-  const a = crypto.createHash('sha256').update(given).digest();
-  const b = crypto.createHash('sha256').update(pass).digest();
-  return crypto.timingSafeEqual(a, b);
+  if (!given) return false;
+  if (sameHash(given, OWNER_PASSWORD)) return true;
+  const pass = process.env.CRM_PASSWORD;
+  return !!pass && sameHash(given, pass);
 }
 
 const ALLOWED_ORIGINS = ['https://kobbbbbb.github.io'];
